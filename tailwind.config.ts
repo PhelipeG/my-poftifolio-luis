@@ -24,7 +24,6 @@ const config: Config = {
     fontFamily: {
       primary: "var(--font-sans)",
       display: "var(--font-display)",
-      mono: "var(--font-jetbrains-mono)",
     },
     extend: {
       colors: {
@@ -32,11 +31,11 @@ const config: Config = {
         surface: "#131316",
         elevated: "#1A1A1E",
         foreground: "#F3F2ED",
-        muted: "#8E8E88",
-        subtle: "#5C5C58",
+        muted: "#A3A39C",
+        subtle: "#7F7F79",
         accent: {
-          DEFAULT: "#D4F94E",
-          dim: "#A8C93C",
+          DEFAULT: "#1ED760",
+          dim: "#1DB954",
         },
         line: "rgba(243, 242, 237, 0.09)",
       },

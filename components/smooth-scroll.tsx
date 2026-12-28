@@ -1,18 +1,21 @@
 "use client"
 
+import { MotionConfig, useReducedMotion } from "framer-motion"
 import { ReactLenis } from "lenis/react"
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
+  const reduce = useReducedMotion()
+
   return (
     <ReactLenis
       root
       options={{
-        lerp: 0.1,
-        duration: 1.2,
-        anchors: { offset: -96 },
+        lerp: 0.12,
+        smoothWheel: !reduce,
+        anchors: { offset: -80, immediate: Boolean(reduce) },
       }}
     >
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ReactLenis>
   )
 }

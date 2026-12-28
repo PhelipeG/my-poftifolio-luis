@@ -1,48 +1,18 @@
-import { IconType } from "react-icons";
-import { RiCodeBoxLine, RiLayoutGridLine, RiMobileDownloadLine, RiServerLine } from "react-icons/ri";
-import { AiOutlineRocket } from "react-icons/ai";
-
-interface ServiceItem {
-  icon: IconType;
-  title: string;
-  description: string;
-}
-
-interface ServiceData {
-  title: string;
-  description: string;
-  serviceList: ServiceItem[];
-}
-
-// services data
-export const services: ServiceData[] = [{
-  title: "Serviços",
-  description: "Oferecendo soluções de desenvolvimento completas para seus projetos digitais.",
-  serviceList: [
-    {
-      icon: RiCodeBoxLine,
-      title: "Desenvolvimento Frontend",
-      description: "Criação de interfaces modernas com React, Next.js, Vue, Nuxt e TypeScript."
-    },
-    {
-      icon: RiServerLine,
-      title: "Desenvolvimento Fullstack",
-      description: "Soluções completas end-to-end com frontend, backend e banco de dados integrados."
-    },
-    {
-      icon: RiMobileDownloadLine,
-      title: "Desenvolvimento Mobile",
-      description: "Aplicativos multiplataforma com React Native, Expo e Flutter para iOS e Android."
-    },
-    {
-      icon: RiLayoutGridLine,
-      title: "UI/UX Design",
-      description: "Design de interfaces intuitivas e experiências de usuário de alta qualidade."
-    },
-    {
-      icon: AiOutlineRocket,
-      title: "SEO e Performance",
-      description: "Otimização para mecanismos de busca e desempenho de aplicações web."
-    }
-  ],
-}];
+export const services = [
+  {
+    title: "Funcionalidades com IA",
+    description: "Busca semântica, perguntas e respostas sobre conteúdo próprio, transcrição e geração de texto integradas ao produto.",
+  },
+  {
+    title: "Aplicativos mobile",
+    description: "Apps para iOS e Android com React Native e Expo, incluindo Design System, testes e monitoramento.",
+  },
+  {
+    title: "Aplicações web",
+    description: "Interfaces com React, Next.js, Vue e Nuxt, do layout no Figma ao deploy, com API e banco quando o projeto pede.",
+  },
+  {
+    title: "Migração e performance",
+    description: "Modernização de sistemas legados e redução de tempo de carregamento, com medição antes e depois.",
+  },
+]

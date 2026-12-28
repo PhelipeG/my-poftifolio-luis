@@ -1,22 +1,22 @@
-export const education = {
-  title: "Educação",
-  description: "Aqui estão algumas das minhas qualificações educacionais.",
-  items: [
-    {
-      duration: "2015 - 2018",
-      course: "Tecnico em Informatica - Medio Integrado",
-      institution: "IFMA - Campus Caxias",
-    },
-    {
-      duration: "2018 - 2021",
-      course: "Tecnologo em Análise e Desenvolvimento de Sistemas",
-      institution: "Unip - Universidade Paulista",
-    },
-    {
-      duration: "2022 - 2023",
-      course:
-        "Desenvolvimento de Software Front e Mobile - React e React Native",
-      institution: "Rocketseat",
-    },
-  ],
-};
+export const education = [
+  {
+    duration: "Em andamento",
+    course: "Pós-graduação em Engenharia de Software com IA",
+    institution: "UNIPDS",
+  },
+  {
+    duration: "Concluído em 2022",
+    course: "Tecnólogo em Análise e Desenvolvimento de Sistemas",
+    institution: "Universidade Paulista (UNIP)",
+  },
+  {
+    duration: "2022 – 2023",
+    course: "Desenvolvimento Front-End e Mobile com React e React Native",
+    institution: "Rocketseat",
+  },
+  {
+    duration: "2015 – 2018",
+    course: "Técnico em Informática integrado ao Ensino Médio",
+    institution: "IFMA, Campus Caxias",
+  },
+]

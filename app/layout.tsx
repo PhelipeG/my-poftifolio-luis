@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next"
-import { Bricolage_Grotesque, JetBrains_Mono, Manrope } from "next/font/google"
+import { Bricolage_Grotesque, Manrope } from "next/font/google"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { SmoothScroll } from "@/components/smooth-scroll"
+import { profile } from "@/data/profile-data"
 import "./globals.css"
 
 const bricolage = Bricolage_Grotesque({
@@ -18,30 +19,20 @@ const manrope = Manrope({
   variable: "--font-sans",
 })
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-jetbrains-mono",
-})
+const title = `${profile.name} | ${profile.role}`
+const description =
+  "Engenheiro de software com experiência em React Native, React, Next.js e Vue. Construo produtos web e mobile com IA: RAG, busca semântica e transcrição de áudio."
 
 export const metadata: Metadata = {
-  title: "Luis Felipe Guilhão — Desenvolvedor Front-end & Mobile",
-  description:
-    "Desenvolvedor front-end e mobile especializado em React, Next.js, Vue, Nuxt e React Native. Interfaces rápidas, acessíveis e com acabamento de produto.",
-  authors: [{ name: "Luis Felipe G Silva" }],
-  keywords: [
-    "desenvolvedor front-end",
-    "desenvolvedor mobile",
-    "React",
-    "Next.js",
-    "React Native",
-    "portfólio",
-  ],
+  metadataBase: new URL(profile.siteUrl),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  authors: [{ name: profile.name, url: profile.linkedin }],
   openGraph: {
-    title: "Luis Felipe Guilhão — Desenvolvedor Front-end & Mobile",
-    description:
-      "Interfaces rápidas, acessíveis e com acabamento de produto. React, Next.js, Vue, Nuxt e React Native.",
+    title,
+    description,
+    url: "/",
     locale: "pt_BR",
     type: "website",
   },
@@ -61,7 +52,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body
-        className={`${bricolage.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
+        className={`${bricolage.variable} ${manrope.variable}`}
         suppressHydrationWarning
       >
         <SmoothScroll>

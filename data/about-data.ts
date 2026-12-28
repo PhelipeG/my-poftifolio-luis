@@ -1,60 +1,6 @@
 export const about = {
-  title: "Sobre mim",
-  description:
-    "Desenvolvedor Front-End e Mobile com foco em React, Next.js, Vue.js, Nuxt, Angular, React Native, Flutter e TypeScript. Tenho experiência com CI/CD, testes automatizados e entrega de interfaces performáticas e escaláveis. Em projetos recentes, aumentei em 35% a produtividade com automações e reduzi em 40% o tempo de resposta em apps mobile. Busco oportunidades remotas em ambientes colaborativos com foco em código limpo e usabilidade.",
-  
-  skills: [
-    // Frontend Frameworks & Libraries
-    "React",
-    "Next.js", 
-    "Vue.js",
-    "Angular",
-    
-    // Mobile Development
-    "React Native",
-    "Expo",
-    "Flutter",
-    
-    // Programming Languages
-    "JavaScript",
-    "TypeScript",
-    "HTML",
-    "CSS",
-    
-    // State Management
-    "Redux",
-    "Zustand",
-    "React Query",
-    "Provider - Flutter",
-    
-    // Styling & UI
-    "Tailwind CSS",
-    "Styled Components", 
-    "SASS/SCSS",
-    "Bootstrap",
-    "Material-UI",
-    "Chakra UI",
-    
-    // Animation
-    "Framer Motion",
-    
-    // Backend
-    "Node.js",
-    "Express",
-    "NestJS",
-    "Prisma ORM",
-    // Databases
-    "MongoDB",
-    "Sqlite",
-    "Turso",
-    "PostgreSQL",
+  paragraphs: [
+    "Comecei no front-end, com React e Next.js, passei por Vue e Nuxt na migração de um sistema de logística e hoje desenvolvo aplicações mobile com React Native e Expo no Grupo Smarti.",
+    "Curso uma pós-graduação em Engenharia de Software com IA na UNIPDS e, em paralelo, construo produtos que usam modelos de linguagem: perguntas e respostas sobre áudio com RAG, planos alimentares gerados sob medida e recomendação de filmes. Uso IA onde ela resolve um problema do usuário e trato o restante com a mesma engenharia: tipos, testes, medição e código que outra pessoa consegue manter.",
   ],
-  
-  hobbies: [
-    "Ler livros sobre tecnologia e desenvolvimento pessoal",
-    "Assistir séries e filmes de ficção científica", 
-    "Praticar esportes ao ar livre, como corrida e ciclismo",
-    "Jogar videogames, especialmente RPGs e jogos de estratégia",
-    "Explorar novas tecnologias e tendências de desenvolvimento",
-  ],
-};
+}
