@@ -1,306 +1,207 @@
-const healtcareImage = "/images-projects/healtcare.png";
-const plannerIoImage = "/images-projects/planner-io.png";
-const gdeliveryImage = "/images-projects/gdelivery.png";
-const mycontactsImage = "/images-projects/mycontacts.png";
-const webcarrosImage = "/images-projects/webcarros.png";
-const passInImage = "/images-projects/pass-in.png";
-const mygoalsImage = "/images-projects/mygoals.png";
-const iweatherImage = "/images-projects/iweather.png";
-const pizzaShopImage = "/images-projects/pizzashop-web.png";
-const safeStockImage = "/images-projects/safe-stock.png";
-const coffeDeliveryWebImage = "/images-projects/coffe-web-delivery.png";
-const cookAppImage = "/images-projects/cook-app-mobile.png";
-const teamsMobileImage = "/images-projects/teams-mobile.png";
-const sodaProductsImage = "/images-projects/lading-page-sodas.png";
-const alimetaSaasImage = "/images-projects/alimeta-saas.png";
-const fleetImage = "/images-projects/fleet-app.png";
+export type ProjectCategory = "IA" | "Web" | "Mobile"
 
-export const projectsData = [
+export interface ProjectLink {
+  label: string
+  href: string
+}
+
+export interface Project {
+  title: string
+  description: string
+  image?: string
+  categories: ProjectCategory[]
+  links: ProjectLink[]
+  stack: string[]
+}
+
+export interface FeaturedProject extends Project {
+  image: string
+  highlights: string[]
+}
+
+const github = "https://github.com/PhelipeG"
+const images = "/images-projects"
+
+export const featuredProjects: FeaturedProject[] = [
   {
-    id: 1,
-    title: "HealtCare",
-    description: "Plataforma de saúde fullstack com cadastro de pacientes, agendamento de consultas e notificações SMS via Twilio. Autenticação segura com Appwrite, formulários validados com React Hook Form e monitoramento de erros em produção com Sentry.",
-    image: healtcareImage,
-    link: "https://github.com/PhelipeG/Plataforma-HealtCare",
-    category: "Web",
-    stack: [
-      { name: "Next.js" },
-      { name: "React" },
-      { name: "TypeScript" },
-      { name: "Tailwind" },
-      { name: "Shadcn Ui" },
-      { name: "Appwrite" },
-      { name: "Twilio" },
-      { name: "React Hook Form" },
-      { name: "Sentry" },
+    title: "Agentes IA",
+    description:
+      "Você grava uma aula ou reunião e depois faz perguntas sobre ela. A resposta sai do que foi dito no áudio, não do conhecimento geral do modelo. Feito durante a NLW, da Rocketseat.",
+    highlights: [
+      "O áudio é gravado em partes no navegador, transcrito pelo Gemini e convertido em embeddings.",
+      "A pergunta é comparada com os trechos salvos por similaridade vetorial no PostgreSQL com pgvector.",
+      "O prompt limita a resposta ao contexto encontrado e admite quando não há informação suficiente.",
     ],
+    image: `${images}/agentes-ia.png`,
+    categories: ["IA", "Web"],
+    links: [
+      { label: "Código do front-end", href: `${github}/agentes-ia-web` },
+      { label: "Código da API", href: `${github}/backend-agentes-ia-nodejs` },
+    ],
+    stack: ["React", "TypeScript", "Fastify", "PostgreSQL", "pgvector", "Drizzle", "Gemini API"],
   },
   {
-    id: 2,
-    title: "Planner Io",
-    description: "Aplicação web colaborativa para planejamento de viagens com convite de participantes em tempo real. Interface fluida e responsiva desenvolvida com React + TypeScript consumindo API REST via Axios.",
-    image: plannerIoImage,
-    link: "https://github.com/GuilhaoF/planner.io",
-    category: "Web",
-    stack: [
-      { name: "Vite" },
-      { name: "React" },
-      { name: "TypeScript" },
-      { name: "Tailwind" },
-      { name: "Shadcn Ui" },
-      { name: "Axios" },
+    title: "AliMeta",
+    description:
+      "MicroSaaS de nutrição no ar. O usuário responde a um questionário e recebe um plano alimentar gerado por IA, que pode acompanhar e ajustar.",
+    highlights: [
+      "Geração de dietas e receitas a partir de peso, objetivo e restrições alimentares.",
+      "Chat para tirar dúvidas de alimentação e gráficos de progresso.",
+      "Assinaturas com Stripe, autenticação com Better Auth e erros monitorados no Sentry.",
     ],
+    image: `${images}/alimeta-saas.png`,
+    categories: ["IA", "Web"],
+    links: [{ label: "Abrir o AliMeta", href: "https://alimeta-saas.vercel.app" }],
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Stripe", "Better Auth", "Sentry"],
   },
   {
-    id: 3,
-    title: "Gdelivery",
-    description: "Aplicativo mobile de delivery com integração ao WhatsApp para envio de pedidos direto ao estabelecimento. Gerenciamento de estado global com Zustand e persistência local com Async Storage.",
-    image: gdeliveryImage,
-    link: "",
-    category: "Mobile",
-    stack: [
-      { name: "Expo" },
-      { name: "React" },
-      { name: "TypeScript" },
-      { name: "Nativewind" },
-      { name: "Zustand" },
-      { name: "Async Storage" },
-      { name: "Expo Router" },
+    title: "Fleet",
+    description:
+      "App para controlar a saída e a chegada de veículos de uma frota. O motorista registra a placa e o motivo do uso e encerra o registro na devolução.",
+    highlights: [
+      "Histórico salvo no aparelho com Realm, um banco de dados local orientado a objetos.",
+      "Login com conta Google e validação da placa antes de liberar a saída.",
+      "Tela inicial mostra na hora se há um veículo em uso.",
     ],
+    image: `${images}/fleet-app.png`,
+    categories: ["Mobile"],
+    links: [{ label: "Ver código", href: `${github}/fleet-app` }],
+    stack: ["React Native", "Expo", "TypeScript", "Realm", "Google Sign-In", "Styled Components"],
+  },
+]
+
+export const projects: Project[] = [
+  {
+    title: "RecomendaIA",
+    description:
+      "App que recomenda filmes e séries a partir de um pedido em texto livre. O Gemini sugere os títulos, e a API do TMDB traz pôsteres e trailers.",
+    categories: ["IA", "Mobile"],
+    links: [{ label: "Ver código", href: `${github}/RecomendaIA` }],
+    stack: ["React Native", "Expo", "TypeScript", "Gemini API", "Async Storage"],
   },
   {
-    id: 4,
-    title: "MyContacts",
-    description: "Aplicação web CRUD completa para gerenciamento de contatos com interface moderna e responsiva. Desenvolvida com React + Styled Components, demonstrando domínio de operações assíncronas, estado e ciclo de vida de componentes.",
-    image: mycontactsImage,
-    link: "https://github.com/PhelipeG/mycontacts-frontend",
-    category: "Web",
-    stack: [
-      { name: "React" },
-      { name: "Javascript" },
-      { name: "Styled-Components" },
-      { name: "Vite" },
-    ],
+    title: "HealthCare",
+    description:
+      "Plataforma para clínicas: o paciente se cadastra e pede uma consulta, a equipe confirma ou cancela, e o aviso chega por SMS.",
+    image: `${images}/healtcare.png`,
+    categories: ["Web"],
+    links: [{ label: "Ver código", href: `${github}/Plataforma-HealtCare` }],
+    stack: ["Next.js", "TypeScript", "Appwrite", "Twilio", "React Hook Form", "Zod", "Sentry"],
   },
   {
-    id: 5,
-    title: "Web Carros",
-    description: "Plataforma web de anúncios e gerenciamento de veículos com autenticação Firebase, upload de imagens e formulários com validação robusta via React Hook Form + Zod.",
-    image: webcarrosImage,
-    link: "https://github.com/PhelipeG/web-rtx-cars",
-    category: "Web",
-    stack: [
-      { name: "Firebases" },
-      { name: "React" },
-      { name: "TypeScript" },
-      { name: "Tailwind" },
-      { name: "Swiper" },
-      { name: "Zod" },
-      { name: "React Hook Form" },
-    ],
-  },
-  {
-    id: 6,
-    title: "Pass In",
-    description: "Aplicativo mobile para inscrição e check-in em eventos com leitura de QR code. Animações nativas fluidas com Moti, navegação tipada com Expo Router e gerenciamento de estado com Zustand.",
-    image: passInImage,
-    link: "https://github.com/GuilhaoF/pass-in-app",
-    category: "Mobile",
-    stack: [
-      { name: "Expo" },
-      { name: "React Native" },
-      { name: "TypeScript" },
-      { name: "Nativewind" },
-      { name: "Zustand" },
-      { name: "Moti" },
-      { name: "Expo Router" },
-      { name: " Expo Linking" },
-    ],
-  },
-  {
-    id: 7,
-    title: "My Goals",
-    description: "Aplicativo mobile para criação e acompanhamento de metas financeiras com armazenamento local via SQLite. Animações de alta performance com Reanimated 3 para uma experiência de usuário premium.",
-    image: mygoalsImage,
-    link: "",
-    category: "Mobile",
-    stack: [
-      { name: "Expo" },
-      { name: "React Native" },
-      { name: "TypeScript" },
-      { name: "Nativewind" },
-      { name: "Reanimated 3" },
-      { name: "Sqlite3" },
-      { name: "Expo Linking" },
-      { name: "Expo Router" },
-    ],
-  },
-  {
-    id: 8,
-    title: "Iweather",
-    description: "Aplicativo mobile de previsão do tempo com integração à API OpenWeather, atualizações OTA via Expo Updates e cobertura de testes com Jest — focado em confiabilidade e qualidade de código.",
-    image: iweatherImage,
-    link: "",
-    category: "Mobile",
-    stack: [
-      { name: "Expo" },
-      { name: "React Native" },
-      { name: "TypeScript" },
-      { name: "Nativewind" },
-      { name: "Zustand" },
-      { name: "Axios" },
-      { name: "Expo Router" },
-      { name: "Expo Updates" },
-      { name: "Jest" },
-    ],
-  },
-  {
-    id: 9,
     title: "Pizza Shop",
-    description: "Dashboard web para gestão de pedidos de pizzaria com cache e sincronização de dados via React Query, testes E2E com Playwright e testes unitários com Jest. Arquitetura de código de nível profissional.",
-    image: pizzaShopImage,
-    link: "https://github.com/PhelipeG/Pizza-Shop-Web?tab=readme-ov-file",
-    category: "Web",
-    stack: [
-      { name: "Vite" },
-      { name: "React" },
-      { name: "TypeScript" },
-      { name: "Tailwind" },
-      { name: "React Query" },
-      { name: "Axios" },
-      { name: "Shadcn Ui" },
-      { name: "Playwright" },
-      { name: "Jest" },
-      { name: "React Hook Form" },
-      { name: "Zod" },
-    ],
+    description:
+      "Painel administrativo de pizzaria para acompanhar pedidos e receita. Os testes rodam sobre uma API simulada, sem depender do back-end.",
+    image: `${images}/pizzashop-web.png`,
+    categories: ["Web"],
+    links: [{ label: "Ver código", href: `${github}/Pizza-Shop-Web` }],
+    stack: ["React", "TypeScript", "TanStack Query", "Recharts", "Playwright", "Vitest", "MSW"],
   },
   {
-    id: 10,
+    title: "Cook",
+    description:
+      "Você marca os ingredientes que tem em casa e o app mostra o que dá para cozinhar com eles.",
+    image: `${images}/cook-app-mobile.png`,
+    categories: ["Mobile"],
+    links: [{ label: "Ver código", href: `${github}/cookapp-reactnative` }],
+    stack: ["React Native", "Expo", "TypeScript", "Supabase", "Reanimated"],
+  },
+  {
     title: "SafeStock",
-    description: "Sistema de controle de estoque em tempo real com alertas de baixo estoque via Socket.IO e autenticação segura. Desenvolvido em Vue.js com Pinia — demonstrando versatilidade além do ecossistema React.",
-    image: safeStockImage,
-    link: "https://github.com/PhelipeG/safestock-vuejs-app",
-    category: "Web",
-    stack: [
-      { name: "Vue.js" },
-      { name: "TypeScript" },
-      { name: "Tailwind" },
-      { name: "Pinia" },
-      { name: "React Query" },
-      { name: "Shadcn Ui" },
-      { name: "Socket.IO" },
-      { name: "Axios" },
-      { name: "Vue Router" },
+    description:
+      "Controle de estoque para cadastrar produtos e acompanhar quantidades, feito em Vue 3 com estado centralizado no Pinia.",
+    image: `${images}/safe-stock.png`,
+    categories: ["Web"],
+    links: [{ label: "Ver código", href: `${github}/safestock-vuejs-app` }],
+    stack: ["Vue.js", "TypeScript", "Pinia", "Vue Router", "Zod", "Tailwind CSS"],
+  },
+  {
+    title: "My Goals",
+    description:
+      "Metas financeiras no celular: crie um objetivo, registre depósitos e veja quanto falta. Os dados ficam no aparelho, em SQLite.",
+    image: `${images}/mygoals.png`,
+    categories: ["Mobile"],
+    links: [{ label: "Ver código", href: `${github}/goals-app` }],
+    stack: ["React Native", "Expo", "TypeScript", "SQLite", "Reanimated", "NativeWind"],
+  },
+  {
+    title: "Pass In",
+    description:
+      "Inscrição em eventos pelo celular. O participante se cadastra e recebe uma credencial com QR code para apresentar na entrada.",
+    image: `${images}/pass-in.png`,
+    categories: ["Mobile"],
+    links: [{ label: "Ver código", href: `${github}/pass-in-app-reactnative` }],
+    stack: ["React Native", "Expo", "TypeScript", "Zustand", "Moti", "NativeWind"],
+  },
+  {
+    title: "Gdelivery",
+    description:
+      "App de delivery que monta o carrinho e envia o pedido pronto para o WhatsApp do restaurante, sem exigir um sistema novo do lojista.",
+    image: `${images}/gdelivery.png`,
+    categories: ["Mobile"],
+    links: [],
+    stack: ["React Native", "Expo", "TypeScript", "Zustand", "Async Storage", "NativeWind"],
+  },
+  {
+    title: "Planner.io",
+    description:
+      "Planejamento de viagens em grupo: defina destino e datas, convide participantes e organize as atividades de cada dia.",
+    image: `${images}/planner-io.png`,
+    categories: ["Web"],
+    links: [{ label: "Ver código", href: `${github}/planner-io` }],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Axios"],
+  },
+  {
+    title: "Web Carros",
+    description:
+      "Classificados de veículos em que o usuário publica anúncios com fotos e gerencia os próprios carros em uma área logada.",
+    image: `${images}/webcarros.png`,
+    categories: ["Web"],
+    links: [{ label: "Ver código", href: `${github}/web-rtx-cars` }],
+    stack: ["React", "TypeScript", "Firebase", "React Hook Form", "Zod", "Tailwind CSS"],
+  },
+  {
+    title: "Coffee Delivery",
+    description:
+      "Loja de cafés com carrinho salvo no navegador e checkout com endereço e pagamento validados.",
+    image: `${images}/coffe-web-delivery.png`,
+    categories: ["Web"],
+    links: [{ label: "Ver código", href: `${github}/coffee-app-web` }],
+    stack: ["React", "TypeScript", "Zustand", "React Hook Form", "Zod", "Styled Components"],
+  },
+  {
+    title: "Landing page de refrigerantes",
+    description: "Página de produto com troca de sabores animada em Framer Motion.",
+    image: `${images}/lading-page-sodas.png`,
+    categories: ["Web"],
+    links: [{ label: "Abrir a página", href: "https://landing-page-product-sodas.vercel.app" }],
+    stack: ["React", "TypeScript", "Framer Motion", "Tailwind CSS"],
+  },
+  {
+    title: "Iweather",
+    description: "Previsão do tempo por cidade, com dados da API OpenWeather.",
+    image: `${images}/iweather.png`,
+    categories: ["Mobile"],
+    links: [],
+    stack: ["React Native", "Expo", "TypeScript", "Axios", "Jest"],
+  },
+  {
+    title: "Teams",
+    description: "Monta times para uma partida e guarda a pontuação de cada grupo no aparelho.",
+    image: `${images}/teams-mobile.png`,
+    categories: ["Mobile"],
+    links: [{ label: "Ver código", href: `${github}/teams-app-reactnative` }],
+    stack: ["React Native", "Expo", "TypeScript", "Styled Components", "Async Storage"],
+  },
+  {
+    title: "MyContacts",
+    description: "Agenda de contatos com busca por nome e ordenação, com API própria em Node.js.",
+    image: `${images}/mycontacts.png`,
+    categories: ["Web"],
+    links: [
+      { label: "Código do front-end", href: `${github}/mycontacts-frontend` },
+      { label: "Código da API", href: `${github}/backend-nodejs-mycontacts` },
     ],
+    stack: ["React", "JavaScript", "Styled Components", "Vite"],
   },
-  {
-    id: 11,
-    title: "Coffee Delivery Web",
-    description: "E-commerce de cafés com carrinho persistente, cálculo de frete por endereço e checkout completo com formulário validado. Estado global com Zustand e estilização com Styled Components.",
-    image: coffeDeliveryWebImage,
-    link: "https://github.com/PhelipeG/coffee-app-web",
-    category: "Web",
-    stack: [
-      { name: "React.js" },
-      { name: "React-Hook-Form" },
-      { name: "TypeScript" },
-      { name: "Zod" },
-      { name: "Zustand" },
-      { name: "React Router v6" },
-      { name: "Styled Components" },
-      { name: "Axios" },
-      { name: "Phosphor Icons" },
-    ],
-  },
-  {
-    id: 12,
-    title: "Cook Mobile App",
-    description: "Aplicativo mobile de receitas que sugere pratos com base nos ingredientes selecionados pelo usuário. Backend integrado com Supabase e animações fluidas via React Native Reanimated.",
-    image: cookAppImage,
-    link: "https://github.com/PhelipeG/cookapp-reactnative",
-    category: "Mobile",
-    stack: [
-      { name: "React Native" },
-      { name: "TypeScript" },
-      { name: "Supabase" },
-      { name: "Axios" },
-      { name: "React Native Reanimated" },
-      { name: "Expo Router" },
-      { name: "Expo Linking" },
-      { name: "Expo" },
-    ],
-  },
-  {
-    id: 13,
-    title: "Teams App",
-    description: "Aplicativo mobile para criação e gerenciamento de times em jogos com placar em tempo real. Persistência de dados com Async Storage e interface estilizada com Styled Components.",
-    image: teamsMobileImage,
-    link: "https://github.com/PhelipeG/teams-app-reactnative",
-    category: "Mobile",
-    stack: [
-      { name: "React" },
-      { name: "TypeScript" },
-      { name: "Expo" },
-      { name: "React Native" },
-      { name: "Styled Components" },
-      { name: "Async Storage" },
-    ],
-  },
-  {
-    id: 14,
-    title: "Landing Page - Products Soda",
-    description: "Landing page de alta conversão com animações sofisticadas via Framer Motion e design totalmente responsivo. Disponível em produção na Vercel.",
-    image: sodaProductsImage,
-    link: "https://landing-page-product-sodas.vercel.app",
-    category: "Web",
-    stack: [
-      { name: "Vite" },
-      { name: "React" },
-      { name: "TypeScript" },
-      { name: "Tailwind CSS" },
-      { name: "Framer Motion" },
-    ]
-  },
-  {
-    id: 15,
-    title: "Alimeta - MicroSaas de Nutrição",
-    description: "MicroSaaS de nutrição em produção com registro de refeições, rastreamento de macronutrientes e recomendações personalizadas. Monetização via Stripe, banco PostgreSQL com Prisma, autenticação segura e monitoramento com Sentry — produto real com usuários reais.",
-    image: alimetaSaasImage,
-    link: "https://alimeta-saas.vercel.app",
-    category: "Web",
-    stack: [
-      { name: "Next.js" },
-      { name: "React" },
-      { name: "TypeScript" },
-      { name: "Tailwind CSS" },
-      { name: "Shadcn UI" },
-      { name: "Prisma" },
-      { name: "PostgreSQL" },
-      { name: "Bette - Auth" },
-      { name: "Zod" },
-      { name: "React Hook Form" },
-      { name: "Sentry" },
-      { name: "Stripe" },
-    ]
-  },
-  {
-    id: 16,
-    title: "Fleet - App de Gerenciamento de Frotas",
-    description: "Aplicativo mobile para gestão de frotas com rastreamento de veículos em tempo real via GPS (Expo Location), armazenamento offline com Realm e monitoramento de conectividade via NetInfo — arquitetura robusta para uso em campo.",
-    image: fleetImage,
-    link: "https://github.com/PhelipeG/fleet-app",
-    category: "Mobile",
-    stack: [
-      { name: "React Native" },
-      { name: "TypeScript" },
-      { name: "Expo" },
-      { name: "Styled Components" },
-      { name: "Async Storage" },
-      { name: "React Navigation" },
-      { name: "Realm" },
-      { name: "NetInfo" },
-      { name: "Expo Location" },
-    ]
-  }
-];
+]

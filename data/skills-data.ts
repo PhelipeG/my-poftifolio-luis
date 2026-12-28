@@ -1,92 +1,113 @@
-import { IconType } from "react-icons";
-import { FaAngular, FaCss3, FaDocker, FaFigma, FaHtml5, FaJs, FaReact } from "react-icons/fa";
-import { SiExpo, SiFlutter, SiNextdotjs, SiNuxtdotjs, SiPostgresql, SiStyledcomponents, SiTailwindcss, SiVuedotjs } from "react-icons/si";
-import { TbBrandTypescript } from "react-icons/tb";
-
-interface SkillsItem {
-  icon: IconType;
-  name: string;
+export interface SkillGroup {
+  id: string
+  label: string
+  summary: string
+  skills: string[]
 }
 
-interface SkillsData {
-  title: string;
-  description: string;
-  skillList: SkillsItem[];
-}
-
-//skills data
-export const skills : SkillsData[] = [{
-  title: "Habilidades",
-  description:
-    "Estas são algumas das habilidades que eu possuo, e que venho aprimorando ao longo do tempo.",
-  skillList: [
-    {
-      icon: TbBrandTypescript,
-      name: "Typescript",
-    },
-    {
-      icon: FaHtml5,
-      name: "HTML5",
-    },
-    {
-      icon: FaCss3 ,
-      name: "CSS3",
-    },
-    {
-      icon: FaJs ,
-      name: "Javascript",
-    },
-    {
-      icon: FaReact,
-      name: "React",
-    },
-    {
-      icon: SiTailwindcss ,
-      name: "tailwind",
-    },
-    {
-      icon: SiNextdotjs,
-      name: "Next.js",
-    },
-    {
-      icon: SiVuedotjs,
-      name: "Vue.js",
-    },
-    {
-      icon: SiNuxtdotjs,
-      name: "Nuxt",
-    },
-    {
-      icon: FaAngular,
-      name: "Angular",
-    },
-    {
-      icon: FaDocker,
-      name: "Docker",
-    },
-    {
-      icon: SiPostgresql ,
-      name: "PostgreSQL",
-    },
-    {
-      icon: FaFigma ,
-      name: "Figma",
-    },
-    {
-      icon: FaReact,
-      name: "React Native",
-    },
-    {
-      icon: SiExpo,
-      name: "Expo",
-    },
-    {
-      icon: SiFlutter,
-      name: "Flutter",
-    },
-    {
-      icon: SiStyledcomponents,
-      name: "Styled Components",
-    }
-  ],
-}];
+export const skillGroups: SkillGroup[] = [
+  {
+    id: "ia",
+    label: "IA aplicada",
+    summary: "Modelos de linguagem dentro do produto, com contexto próprio e resposta verificável.",
+    skills: [
+      "RAG",
+      "Embeddings",
+      "Gemini API",
+      "pgvector",
+      "LangChain",
+      "Vercel AI SDK",
+      "Busca semântica",
+      "Prompts",
+      "Transcrição",
+    ],
+  },
+  {
+    id: "mobile",
+    label: "Mobile",
+    summary: "Apps iOS e Android, do Design System à publicação nas lojas e ao monitoramento de erros.",
+    skills: [
+      "React Native",
+      "Expo",
+      "NativeWind",
+      "Módulos nativos",
+      "FlashList",
+      "Publicação nas lojas",
+      "Reanimated",
+      "Sentry",
+      "SQLite",
+      "Design System",
+    ],
+  },
+  {
+    id: "frontend",
+    label: "Front-end",
+    summary: "Interfaces web tipadas, com SSR, cache de dados e acessibilidade.",
+    skills: [
+      "React",
+      "Next.js",
+      "Vue.js",
+      "Nuxt.js",
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "TanStack Query",
+      "Vercel AI SDK",
+      "Zustand",
+      "Redux",
+      "Material UI",
+      "Three.js",
+    ],
+  },
+  {
+    id: "backend",
+    label: "Back-end e dados",
+    summary: "APIs e persistência para levar a funcionalidade de ponta a ponta.",
+    skills: [
+      "Node.js",
+      "APIs REST",
+      "NestJS",
+      "GraphQL",
+      "Fastify",
+      "PostgreSQL",
+      "Prisma",
+      "MongoDB",
+      "Docker",
+      "Firebase",
+    ],
+  },
+  {
+    id: "qualidade",
+    label: "Testes e entrega",
+    summary: "Testes automatizados, integração contínua e acessibilidade como parte do trabalho.",
+    skills: [
+      "Jest",
+      "Testing Library",
+      "Vitest",
+      "Playwright",
+      "Cypress",
+      "Storybook",
+      "Git",
+      "GitHub Actions",
+      "CI/CD",
+      "Acessibilidade",
+      "Scrum",
+      "Kanban",
+    ],
+  },
+  {
+    id: "soft-skills",
+    label: "Soft skills",
+    summary: "Como trabalho com o time: code reviews, refinamentos técnicos e decisões documentadas.",
+    skills: [
+      "Análise crítica",
+      "Resolução de problemas",
+      "Colaboração",
+      "Adaptabilidade",
+      "Organização",
+    ],
+  },
+]
